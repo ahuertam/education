@@ -448,6 +448,22 @@
             transform: translateY(2px);
             box-shadow: 0 2px 0 #8d0d16;
         }
+        .descargar-sec {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px;
+            background: #fff;
+            color: var(--verde-2);
+            font-size: 15px;
+            font-weight: 800;
+            border: 2px solid var(--verde-2);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .descargar-sec:active {
+            background: #eef6f0;
+        }
         .nota {
             font-size: 13px;
             color: var(--gris);
@@ -657,8 +673,9 @@
             <p class="sub">Un pasaporte para cada niño y niña. Escribe el nombre tal y como quieres que aparezca.</p>
             <label class="campo" for="nombre">Tu nombre</label>
             <input id="nombre" type="text" maxlength="40" placeholder="Escribe tu nombre..." autocomplete="off">
-            <button class="descargar" id="descargar" type="button">🖨️ Imprimir / Guardar como PDF</button>
-            <p class="nota">Imprime en <strong>A4 apaisado</strong> (horizontal). Si te abre dentro de WhatsApp y no te deja imprimir, haz una captura de pantalla.</p>
+            <button class="descargar" id="descargar" type="button">💾 Descargar el pasaporte (PNG)</button>
+            <button class="descargar-sec" id="imprimir" type="button">🖨️ Imprimir / Guardar como PDF</button>
+            <p class="nota">Descarga la imagen y guárdala en la galería o imprímela desde ahí: funciona en todos los móviles. El botón de imprimir sale mejor en un ordenador, porque en algunos navegadores de móvil no hace nada. Para que salga bien, imprime en <strong>A4 apaisado</strong> (horizontal).</p>
         </section>
 
     </div>
@@ -683,16 +700,58 @@
     <script>
         var nombre = document.getElementById('nombre');
         var impreso = document.getElementById('nombre-impreso');
+        var arte = document.querySelector('.pasaporte img');
 
         function pintarNombre() {
             impreso.textContent = nombre.value.trim() || '_______________________';
         }
 
+        // El pasaporte en una imagen (A4 apaisado a 150 dpi). Es la vía que
+        // funciona en cualquier móvil: imprimir en algunos navegadores de
+        // Android no hace nada.
+        function dibujarPasaporte() {
+            var c = document.createElement('canvas');
+            c.width = 1754;
+            c.height = 1240;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = '#111111';
+            ctx.font = 'bold 46px sans-serif';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillText('Nombre: ' + (nombre.value.trim() || '______________________'), 60, 100);
+            ctx.fillText('Curso: ____________________', 1080, 100);
+            var ancho = 1634;
+            var alto = Math.round(ancho * arte.naturalHeight / arte.naturalWidth);
+            ctx.drawImage(arte, 60, 160, ancho, alto);
+            return c;
+        }
+
+        function descargarImagen() {
+            if (!arte.naturalWidth) {
+                arte.addEventListener('load', descargarImagen, { once: true });
+                return;
+            }
+            var c = dibujarPasaporte();
+            var archivo = 'pasaporte-' + (nombre.value.trim() || 'navideno').replace(/\s+/g, '-').toLowerCase() + '.png';
+            c.toBlob(function(blob) {
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.download = archivo;
+                a.href = url;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+            }, 'image/png');
+        }
+
         nombre.addEventListener('input', pintarNombre);
         nombre.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') window.print();
+            if (e.key === 'Enter') descargarImagen();
         });
-        document.getElementById('descargar').addEventListener('click', function() {
+        document.getElementById('descargar').addEventListener('click', descargarImagen);
+        document.getElementById('imprimir').addEventListener('click', function() {
             window.print();
         });
     </script>
