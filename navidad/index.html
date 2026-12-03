@@ -415,6 +415,14 @@
             color: var(--verde);
             margin-bottom: 6px;
         }
+        .curso-campo {
+            margin-top: 14px;
+        }
+        .opcional {
+            font-weight: 400;
+            color: var(--gris);
+            font-size: 12px;
+        }
         input {
             width: 100%;
             padding: 13px 14px;
@@ -673,6 +681,8 @@
             <p class="sub">Un pasaporte para cada niño y niña. Escribe el nombre tal y como quieres que aparezca.</p>
             <label class="campo" for="nombre">Tu nombre</label>
             <input id="nombre" type="text" maxlength="40" placeholder="Escribe tu nombre..." autocomplete="off">
+            <label class="campo curso-campo" for="curso">Tu curso <span class="opcional">(cámbialo si quieres, p. ej. 6ºA)</span></label>
+            <input id="curso" type="text" maxlength="20" value="6º" placeholder="6ºA" autocomplete="off">
             <button class="descargar" id="descargar" type="button">💾 Descargar el pasaporte (PNG)</button>
             <button class="descargar-sec" id="imprimir" type="button">🖨️ Imprimir / Guardar como PDF</button>
             <p class="nota">Descarga la imagen y guárdala en la galería o imprímela desde ahí: funciona en todos los móviles. El botón de imprimir sale mejor en un ordenador, porque en algunos navegadores de móvil no hace nada. Para que salga bien, imprime en <strong>A4 apaisado</strong> (horizontal).</p>
@@ -684,7 +694,7 @@
     <div class="pasaporte">
         <div class="pasaporte-datos">
             <span>Nombre: <span class="linea" id="nombre-impreso">_______________________</span></span>
-            <span>Curso: <span class="linea">________________</span></span>
+            <span>Curso: <span class="linea" id="curso-impreso">6º</span></span>
         </div>
         <img src="pasaporte.png" alt="Pasaporte navideño del CEIP José Iturzaeta con los huecos para los sellos, las tiradas de la ruleta y el aviso de tirada extra por cada tres sellos">
     </div>
@@ -699,11 +709,17 @@
 
     <script>
         var nombre = document.getElementById('nombre');
+        var curso = document.getElementById('curso');
         var impreso = document.getElementById('nombre-impreso');
+        var impresoCurso = document.getElementById('curso-impreso');
         var arte = document.querySelector('.pasaporte img');
 
         function pintarNombre() {
             impreso.textContent = nombre.value.trim() || '_______________________';
+        }
+
+        function pintarCurso() {
+            impresoCurso.textContent = curso.value.trim() || '________________';
         }
 
         // El pasaporte en una imagen (A4 apaisado a 150 dpi). Es la vía que
@@ -720,7 +736,7 @@
             ctx.font = 'bold 46px sans-serif';
             ctx.textBaseline = 'alphabetic';
             ctx.fillText('Nombre: ' + (nombre.value.trim() || '______________________'), 60, 100);
-            ctx.fillText('Curso: ____________________', 1080, 100);
+            ctx.fillText('Curso: ' + (curso.value.trim() || '____________________'), 1080, 100);
             var ancho = 1634;
             var alto = Math.round(ancho * arte.naturalHeight / arte.naturalWidth);
             ctx.drawImage(arte, 60, 160, ancho, alto);
@@ -747,6 +763,7 @@
         }
 
         nombre.addEventListener('input', pintarNombre);
+        curso.addEventListener('input', pintarCurso);
         nombre.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') descargarImagen();
         });
