@@ -3,7 +3,7 @@
 // Lo que un educador toca antes de una sesión: si el minijuego de premio está
 // apagado, los juegos no lo ofrecen.
 
-import { AJUSTES_INICIALES, cargarAjustes, guardarAjustes, premioActivado } from './ajustes';
+import { AJUSTES_INICIALES, cargarAjustes, guardarAjustes, premioActivado, sonidoActivado, cursoIngles } from './ajustes';
 
 describe('los ajustes del aula', () => {
   afterEach(() => localStorage.removeItem('edutika:ajustes'));
@@ -36,5 +36,24 @@ describe('los ajustes del aula', () => {
     expect(cargarAjustes().premio).toBe(false);
     localStorage.setItem('edutika:ajustes', JSON.stringify({ premio: 0 }));
     expect(cargarAjustes().premio).toBe(true);
+  });
+
+  it('el sonido está encendido por defecto y se puede apagar', () => {
+    expect(AJUSTES_INICIALES.sonido).toBe(true);
+    expect(sonidoActivado()).toBe(true);
+    guardarAjustes({ sonido: false });
+    expect(sonidoActivado()).toBe(false);
+  });
+
+  it('el curso de la clase es el 3º por defecto', () => {
+    expect(AJUSTES_INICIALES.curso).toBe('3');
+    expect(cursoIngles()).toBe('3');
+    guardarAjustes({ curso: '5' });
+    expect(cursoIngles()).toBe('5');
+  });
+
+  it('un curso que no existe se cambia por el de por defecto', () => {
+    localStorage.setItem('edutika:ajustes', JSON.stringify({ curso: 'octavo' }));
+    expect(cursoIngles()).toBe('3');
   });
 });

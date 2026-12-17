@@ -9,7 +9,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { FaCog } from 'react-icons/fa';
-import { cargarAjustes, guardarAjustes } from '../utils/ajustes';
+import { cargarAjustes, guardarAjustes, CURSOS } from '../utils/ajustes';
 
 const Zona = styled.div`
   max-width: 560px;
@@ -68,12 +68,32 @@ const Interruptor = styled.input`
   flex-shrink: 0;
 `;
 
+const Selector = styled.select`
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+`;
+
 const Ajustes = () => {
   const [abierto, setAbierto] = useState(false);
   const [ajustes, setAjustes] = useState(() => cargarAjustes());
 
   const cambiarPremio = (activo) => {
     setAjustes((prev) => guardarAjustes({ ...prev, premio: activo }));
+  };
+
+  const cambiarSonido = (activo) => {
+    setAjustes((prev) => guardarAjustes({ ...prev, sonido: activo }));
+  };
+
+  const cambiarCurso = (curso) => {
+    setAjustes((prev) => guardarAjustes({ ...prev, curso }));
   };
 
   return (
@@ -99,6 +119,41 @@ const Ajustes = () => {
               onChange={(e) => cambiarPremio(e.target.checked)}
               aria-label="Activar el minijuego de premio"
             />
+          </Fila>
+
+          <Fila>
+            <span>
+              Sonido
+              <Explicacion>
+                Los efectos de acierto y fallo. Apágalo si en el aula hay mucho
+                ruido.
+              </Explicacion>
+            </span>
+            <Interruptor
+              type="checkbox"
+              checked={ajustes.sonido}
+              onChange={(e) => cambiarSonido(e.target.checked)}
+              aria-label="Activar el sonido"
+            />
+          </Fila>
+
+          <Fila>
+            <span>
+              Curso de inglés
+              <Explicacion>
+                El contenido de los juegos de inglés: la palabra, la frase y la
+                regla se adaptan al curso de la clase.
+              </Explicacion>
+            </span>
+            <Selector
+              value={ajustes.curso}
+              onChange={(e) => cambiarCurso(e.target.value)}
+              aria-label="Curso de inglés"
+            >
+              {CURSOS.map((c) => (
+                <option key={c} value={c}>{c}º</option>
+              ))}
+            </Selector>
           </Fila>
         </Panel>
       )}

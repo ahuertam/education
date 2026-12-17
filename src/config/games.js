@@ -28,6 +28,7 @@ import {
   FaFlask, FaScroll, FaSkull, FaListUl, FaChartPie, FaThLarge,
   FaRulerHorizontal, FaCubes, FaThumbtack, FaShapes, FaTable, FaCoins,
   FaSuperscript, FaDice, FaQuestion, FaSeedling, FaBoxes, FaStopwatch, FaStore,
+  FaBookOpen, FaHeadphones, FaIndustry,
 } from 'react-icons/fa';
 
 // --- Categorías de la landing ---------------------------------------------
@@ -412,6 +413,24 @@ export const GAMES = [
     categories: ['english'],
     nivel: 'inicial',
     description: 'Cóme las palabras correctas para formar la frase en inglés.',
+  },
+  {
+    id: 'libromagico', icon: FaBookOpen, title: 'El Libro Mágico', color: '#7E57C2',
+    categories: ['english'],
+    nivel: 'medio',
+    description: 'Lee frases y textos cortos en inglés y responde lo que dicen.',
+  },
+  {
+    id: 'laradio', icon: FaHeadphones, title: 'La Radio', color: '#00695C',
+    categories: ['english'],
+    nivel: 'medio',
+    description: 'Escucha palabras y frases en inglés y elige cómo se escriben.',
+  },
+  {
+    id: 'fabricafrases', icon: FaIndustry, title: 'La Fábrica de Frases', color: '#AD1457',
+    categories: ['english'],
+    nivel: 'medio',
+    description: 'Aplica la regla de cada frase: el verbo, el artículo, la palabra clave... y pon la frase en orden.',
   },
   {
     id: 'firewaterpuzzles', icon: FaGlobe, title: 'Fuego & Agua (Procedural)', color: '#2D9CDB',

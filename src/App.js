@@ -59,6 +59,9 @@ const CajasGame = lazy(() => import('./components/puzzles/cajas/CajasGame'));
 const HojaQuinzetGame = lazy(() => import('./components/HojaQuinzetGame'));
 const MercadilloQuinzetGame = lazy(() => import('./components/MercadilloQuinzetGame'));
 const QuinzetDeriveGame = lazy(() => import('./components/QuinzetDeriveGame'));
+const LibroMagicoGame = lazy(() => import('./components/LibroMagicoGame'));
+const RadioGame = lazy(() => import('./components/RadioGame'));
+const FabricaFrasesGame = lazy(() => import('./components/FabricaFrasesGame'));
 
 const DEFAULT_MULT_TABLES = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 
@@ -318,6 +321,18 @@ function App() {
         />;
       case 'quinzetderive':
         return <QuinzetDeriveGame
+          onBack={() => setCurrentView('game-selector')}
+        />;
+      case 'libromagico':
+        return <LibroMagicoGame
+          onBack={() => setCurrentView('game-selector')}
+        />;
+      case 'laradio':
+        return <RadioGame
+          onBack={() => setCurrentView('game-selector')}
+        />;
+      case 'fabricafrases':
+        return <FabricaFrasesGame
           onBack={() => setCurrentView('game-selector')}
         />;
       default:

@@ -57,6 +57,9 @@ import CajasGame from './puzzles/cajas/CajasGame';
 import HojaQuinzetGame from './HojaQuinzetGame';
 import MercadilloQuinzetGame from './MercadilloQuinzetGame';
 import QuinzetDeriveGame from './QuinzetDeriveGame';
+import LibroMagicoGame from './LibroMagicoGame';
+import RadioGame from './RadioGame';
+import FabricaFrasesGame from './FabricaFrasesGame';
 import TyperDungeonGame from './TyperDungeon/TyperDungeonGame';
 
 const COMPONENTES = {
@@ -105,6 +108,9 @@ const COMPONENTES = {
   hojaquinzet: HojaQuinzetGame,
   mercadilloquinzet: MercadilloQuinzetGame,
   quinzetderive: QuinzetDeriveGame,
+  libromagico: LibroMagicoGame,
+  laradio: RadioGame,
+  fabricafrases: FabricaFrasesGame,
   typerdungeon: TyperDungeonGame,
 };
 

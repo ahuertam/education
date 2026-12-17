@@ -3,7 +3,7 @@
 Índice para cualquier persona (o agente) que necesite **qué juegos hay**, **cómo se
 navega** y **dónde tocar** para añadir o modificar uno, sin recorrer el proyecto entero.
 
-Datos a fecha de la última revisión: **46 juegos**, 49 vistas, 56 componentes.
+Datos a fecha de la última revisión: **49 juegos**, 53 vistas, 62 componentes.
 
 ---
 
@@ -82,6 +82,9 @@ Landing  ──►  game-selector  ──►  <juego>
 | `hojaquinzet` | Hoja Quinzet | [`HojaQuinzetGame.js`](../src/components/HojaQuinzetGame.js) |
 | `mercadilloquinzet` | El Mercadillo Quinzet | [`MercadilloQuinzetGame.js`](../src/components/MercadilloQuinzetGame.js) |
 | `quinzetderive` | Quinzet Derive | [`QuinzetDeriveGame.js`](../src/components/QuinzetDeriveGame.js) |
+| `libromagico` | El Libro Mágico | [`LibroMagicoGame.js`](../src/components/LibroMagicoGame.js) |
+| `laradio` | La Radio | [`RadioGame.js`](../src/components/RadioGame.js) |
+| `fabricafrases` | La Fábrica de Frases | [`FabricaFrasesGame.js`](../src/components/FabricaFrasesGame.js) |
 | `accenthunter` | Cazador de Acentos | [`AccentHunterGame.js`](../src/components/AccentHunterGame.js) |
 | `sintaxis` | Sintaxis | [`SintaxisGame.js`](../src/components/SintaxisGame.js) |
 | `tiemposverbales` | Tiempos Verbales | [`TiemposVerbalesGame.js`](../src/components/TiemposVerbalesGame.js) |
@@ -102,7 +105,7 @@ Landing  ──►  game-selector  ──►  <juego>
 
 ## 4. Categorías
 
-Todo el catálogo —los 46 juegos y las 17 tarjetas de la landing— está en un
+Todo el catálogo —los 49 juegos y las 17 tarjetas de la landing— está en un
 único sitio: [`src/config/games.js`](../src/config/games.js). Antes estaba
 repartido en tres ficheros y añadir un juego obligaba a tocarlos todos.
 
@@ -172,6 +175,7 @@ categoría tenga su juego y su tarjeta.
 | [`ui/JuegoBase.js`](../src/components/ui/JuegoBase.js) | Marco común de los juegos de rondas: barra, tarjeta, opciones, feedback y pantalla final |
 | [`ui/DineroPiezas.js`](../src/components/ui/DineroPiezas.js) | Monedas y billetes de euro que usan Dinero en euros y el Mercadillo Quinzet |
 | [`ui/FichasBaseDiez.js`](../src/components/ui/FichasBaseDiez.js) | La mesa de fichas de base diez (bloques de 100, barras de 10 y cubitos), compartida por Base Diez y Quinzet Derive |
+| [`ui/usePartida.js`](../src/components/ui/usePartida.js) | El motor de una partida de rondas (marcador, racha, ranking local y sonidos), que usan los tres juegos de inglés |
 | [`ColeccionGame.js`](../src/components/ColeccionGame.js) | Álbum de pegatinas y logros (pantalla `coleccion`) |
 | [`Ajustes.js`](../src/components/Ajustes.js) | Interruptores del aula, en la landing |
 | [`ProgresoPanel.js`](../src/components/ProgresoPanel.js) | Barra de progreso: qué juegos se han probado |
@@ -214,6 +218,7 @@ PantallaFinal (ui/JuegoBase.js)
 |---|---|
 | [`src/utils/multiplicationProblem.js`](../src/utils/multiplicationProblem.js) | Generador compartido de cuentas de multiplicar |
 | [`src/utils/rankings.js`](../src/utils/rankings.js) | Ranking local en `localStorage` |
+| [`src/utils/voz.js`](../src/utils/voz.js) | La voz inglesa: fichero grabado si lo hay y, si no, la del navegador (con aviso si no hay voz) |
 | [`src/utils/algebra.js`](../src/utils/algebra.js) | Fichas x², x y 1: multiconjuntos, expresiones y el modelo del área de (x+k)² |
 | [`src/utils/probabilidad.js`](../src/utils/probabilidad.js) | Ruletas y dados: casos, fracciones y comparación por producto cruzado |
 | [`src/utils/pegatinas.js`](../src/utils/pegatinas.js) | Álbum de pegatinas y contadores en `localStorage` |
@@ -225,6 +230,9 @@ PantallaFinal (ui/JuegoBase.js)
 | [`src/utils/huerta.js`](../src/utils/huerta.js) | El estado del huerto en `localStorage` (sigue mañana) |
 | [`src/components/data/ahorcadoPalabras.js`](../src/components/data/ahorcadoPalabras.js) | 69 palabras con pista, para El Colgado y Rosco de Palabras |
 | [`src/components/data/quinzet.js`](../src/components/data/quinzet.js) | Método Quinzet: hojas (4 columnas × 15), rangos por curso, distractores, umbrales (55 / 15) y las estrategias del mercadillo |
+| [`src/components/data/inglesLectura.js`](../src/components/data/inglesLectura.js) | El Libro Mágico: frases con hueco y textos cortos, por banda de 3º a 6º |
+| [`src/components/data/inglesEscucha.js`](../src/components/data/inglesEscucha.js) | La Radio: palabras y frases que se oyen, con su campo `audio` para las grabaciones |
+| [`src/components/data/inglesGramatica.js`](../src/components/data/inglesGramatica.js) | La Fábrica de Frases: las rondas de gramática y vocabulario, y el texto de cada regla |
 | [`src/components/styles/`](../src/components/styles/) | Estilos sueltos de juegos grandes |
 | [`src/components/rivers/`](../src/components/rivers/) | Mapa SVG de España y sus ríos |
 | [`src/components/puzzles/firewater/`](../src/components/puzzles/firewater/) | Motor de Fuego & Agua |
@@ -327,6 +335,30 @@ El método tiene dos mitades, y aquí hay un juego para cada una:
 - Las piezas de euro están en
   [`src/components/ui/DineroPiezas.js`](../src/components/ui/DineroPiezas.js)
   y las usa también Dinero en euros.
+
+## 9c. Los tres juegos de inglés
+
+Para 3º-6º de Primaria. Los tres usan el mismo bucle (presentar, elegir,
+explicar, siguiente) y el motor común [`ui/usePartida.js`](../src/components/ui/usePartida.js).
+
+| Juego | Qué es |
+|---|---|
+| `libromagico` | **Lectura**: completar una frase con un hueco y leer un texto corto para responder a una pregunta. |
+| `laradio` | **Escucha**: oye una palabra o una frase y elige cómo se escribe. |
+| `fabricafrases` | **Gramática y vocabulario**: la forma del verbo, el artículo, la palabra clave... y una ronda de ordenar palabras. |
+
+- El contenido va en bandas (`3`, `4`, `5`, `6`) en
+  [`src/components/data/inglesLectura.js`](../src/components/data/inglesLectura.js),
+  [`inglesEscucha.js`](../src/components/data/inglesEscucha.js) y
+  [`inglesGramatica.js`](../src/components/data/inglesGramatica.js).
+- El educador elige el curso de la clase en los **Ajustes de la portada**
+  (`curso` en [`src/utils/ajustes.js`](../src/utils/ajustes.js)). La partida usa
+  una sola banda.
+- La voz está en [`src/utils/voz.js`](../src/utils/voz.js): primero intenta un
+  fichero grabado (`item.audio`) y si no usa la voz del navegador. **Si el
+  dispositivo no tiene voz inglesa, La Radio avisa y la ronda se convierte en
+  "lee y elige"**: el juego nunca se queda bloqueado.
+- La UI sigue en español y el contenido en inglés, como en el resto del repo.
 
 ## 10. Añadir un juego
 
