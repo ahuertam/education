@@ -56,7 +56,7 @@ const FraseConstruida = styled.div`
 const FabricaFrasesGame = ({ onBack }) => {
   const curso = cursoIngles();
   const {
-    rondas, indice, ronda, puntos, racha, aciertos, ranking, terminada,
+    rondas, indice, ronda, puntos, racha, mejorRacha, aciertos, ranking, terminada,
     anotar, siguiente, reiniciar,
   } = usePartida({
     gameKey: 'fabricafrases',
@@ -103,6 +103,9 @@ const FabricaFrasesGame = ({ onBack }) => {
   };
 
   const regla = ronda?.regla ? REGLAS[ronda.regla] : '';
+  // Las rondas de ordenar no tienen "correcta": lo que se busca es la frase
+  // montada. Sin esto, el acierto se mostraba siempre como fallo.
+  const respuesta = ordenar ? ronda?.solucion : ronda?.correcta;
 
   return (
     <Page>
@@ -129,7 +132,14 @@ const FabricaFrasesGame = ({ onBack }) => {
               <FraseConstruida>
                 {puestas.length === 0 && <span style={{ color: '#7d93a5' }}>…</span>}
                 {puestas.map((i, n) => (
-                  <Ficha key={`${i}-${n}`} type="button" $puesta disabled={respondida} onClick={() => poner(i)}>
+                  <Ficha
+                    key={`${i}-${n}`}
+                    type="button"
+                    $puesta
+                    disabled={respondida}
+                    aria-label={`Quitar ${ronda.palabras[i]}`}
+                    onClick={() => poner(i)}
+                  >
                     {ronda.palabras[i]}
                   </Ficha>
                 ))}
@@ -141,6 +151,7 @@ const FabricaFrasesGame = ({ onBack }) => {
                       key={`${p}-${i}`}
                       type="button"
                       disabled={respondida || puestas.includes(i)}
+                      aria-label={`Poner ${p}`}
                       onClick={() => poner(i)}
                     >
                       {p}
@@ -181,12 +192,12 @@ const FabricaFrasesGame = ({ onBack }) => {
 
           <Feedback
             aria-live="polite"
-            $color={respondida ? (elegida === ronda.correcta ? VERDE : ROJO) : '#5b7286'}
+            $color={respondida ? (elegida === respuesta ? VERDE : ROJO) : '#5b7286'}
           >
             {respondida
-              ? (elegida === ronda.correcta
+              ? (elegida === respuesta
                 ? '¡Correcto! 🎉'
-                : `Era "${ordenar ? ronda.solucion : ronda.correcta}".`)
+                : `Era "${respuesta}".`)
               : ''}
           </Feedback>
 
@@ -205,7 +216,7 @@ const FabricaFrasesGame = ({ onBack }) => {
           puntos={puntos}
           aciertos={aciertos}
           rondas={rondas.length}
-          mejorRacha={racha}
+          mejorRacha={mejorRacha}
           ranking={ranking}
           onReiniciar={reiniciarPartida}
           onVolver={onBack}

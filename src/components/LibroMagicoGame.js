@@ -42,7 +42,7 @@ const Frase = styled.div`
 const LibroMagicoGame = ({ onBack }) => {
   const curso = cursoIngles();
   const {
-    rondas, indice, ronda, puntos, racha, aciertos, ranking, terminada,
+    rondas, indice, ronda, puntos, racha, mejorRacha, aciertos, ranking, terminada,
     anotar, siguiente, reiniciar,
   } = usePartida({
     gameKey: 'libromagico',
@@ -142,7 +142,7 @@ const LibroMagicoGame = ({ onBack }) => {
           puntos={puntos}
           aciertos={aciertos}
           rondas={rondas.length}
-          mejorRacha={racha}
+          mejorRacha={mejorRacha}
           ranking={ranking}
           onReiniciar={reiniciarPartida}
           onVolver={onBack}

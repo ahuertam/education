@@ -19,6 +19,7 @@ export const usePartida = ({ gameKey, crearRondas }) => {
   const [racha, setRacha] = useState(0);
   const [aciertos, setAciertos] = useState(0);
   const [terminada, setTerminada] = useState(false);
+  const [mejorRacha, setMejorRacha] = useState(0);
   const [ranking, setRanking] = useState(() => loadGameRanking(gameKey));
   const mejorRachaRef = useRef(0);
   const registradaRef = useRef(false);
@@ -33,7 +34,12 @@ export const usePartida = ({ gameKey, crearRondas }) => {
   }, []);
 
   useEffect(() => {
-    if (racha > mejorRachaRef.current) mejorRachaRef.current = racha;
+    // La mejor racha es la más larga de la partida, no la de este momento: si
+    // la última respuesta falla, la racha vuelve a cero pero la mejor no.
+    if (racha > mejorRachaRef.current) {
+      mejorRachaRef.current = racha;
+      setMejorRacha(racha);
+    }
     if (racha > ranking.bestStreak) setRanking(updateGameBestStreak(gameKey, racha));
   }, [gameKey, racha, ranking.bestStreak]);
 
@@ -82,6 +88,7 @@ export const usePartida = ({ gameKey, crearRondas }) => {
     setRacha(0);
     setAciertos(0);
     setTerminada(false);
+    setMejorRacha(0);
     registradaRef.current = false;
     mejorRachaRef.current = 0;
   };
@@ -92,6 +99,7 @@ export const usePartida = ({ gameKey, crearRondas }) => {
     ronda: rondas[indice] || null,
     puntos,
     racha,
+    mejorRacha,
     aciertos,
     ranking,
     terminada,

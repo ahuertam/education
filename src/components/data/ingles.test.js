@@ -92,8 +92,10 @@ describe('la gramática', () => {
     for (const curso of CURSOS) {
       for (const item of GRAMATICA[curso]) {
         if (item.tipo !== 'ordenar') continue;
-        const palabras = item.palabras.map((p) => p.toLowerCase()).sort();
-        const solucion = item.solucion.split(' ').map((p) => p.toLowerCase()).sort();
+        // Comparación exacta: si el banco de palabras dice "my" y la solución
+        // dice "My", la ronda es imposible de resolver.
+        const palabras = item.palabras.slice().sort();
+        const solucion = item.solucion.split(' ').slice().sort();
         expect(palabras).toEqual(solucion);
         // La solución empieza en mayúscula, como una frase.
         expect(item.solucion[0]).toBe(item.solucion[0].toUpperCase());

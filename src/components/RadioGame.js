@@ -55,7 +55,7 @@ const PalabraEscuchada = styled.div`
 const RadioGame = ({ onBack }) => {
   const curso = cursoIngles();
   const {
-    rondas, indice, ronda, puntos, racha, aciertos, ranking, terminada,
+    rondas, indice, ronda, puntos, racha, mejorRacha, aciertos, ranking, terminada,
     anotar, siguiente, reiniciar,
   } = usePartida({
     gameKey: 'laradio',
@@ -135,7 +135,7 @@ const RadioGame = ({ onBack }) => {
             </BotonEscuchar>
             {sinVoz && (
               <BotonEscuchar type="button" $secundario onClick={escuchar}>
-                👀 Ver la palabra
+                👀 Volver a intentarlo
               </BotonEscuchar>
             )}
           </FilaBotones>
@@ -193,7 +193,7 @@ const RadioGame = ({ onBack }) => {
           puntos={puntos}
           aciertos={aciertos}
           rondas={rondas.length}
-          mejorRacha={racha}
+          mejorRacha={mejorRacha}
           ranking={ranking}
           onReiniciar={reiniciarPartida}
           onVolver={onBack}

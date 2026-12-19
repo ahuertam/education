@@ -89,7 +89,7 @@ export const GRAMATICA = {
     },
     {
       id: 'g3-09', tipo: 'ordenar', regla: 'palabra-clave',
-      palabras: ['name', 'my', 'is', 'Ana'],
+      palabras: ['name', 'My', 'is', 'Ana'],
       solucion: 'My name is Ana',
       explicacion: 'En inglés el orden es: My name is Ana.',
     },
@@ -160,7 +160,7 @@ export const GRAMATICA = {
     },
     {
       id: 'g4-09', tipo: 'ordenar', regla: 'palabra-clave',
-      palabras: ['the', 'dog', 'chases', 'the', 'cat'],
+      palabras: ['The', 'dog', 'chases', 'the', 'cat'],
       solucion: 'The dog chases the cat',
       explicacion: 'El sujeto primero: The dog chases the cat.',
     },
@@ -308,7 +308,7 @@ export const GRAMATICA = {
     },
     {
       id: 'g6-10', tipo: 'ordenar', regla: 'pasado',
-      palabras: ['the', 'won', 'game', 'we', 'yesterday'],
+      palabras: ['the', 'won', 'game', 'We', 'yesterday'],
       solucion: 'We won the game yesterday',
       explicacion: 'El pasado de "win" es "won": we won the game.',
     },

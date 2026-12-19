@@ -45,6 +45,31 @@ describe('El Libro Mágico', () => {
     expect(screen.getByText(`La respuesta correcta era "${item.correcta}".`)).toBeTruthy();
     expect(screen.getByText(item.explicacion)).toBeTruthy();
   });
+
+  it('se llega al final de la partida y se puede volver a jugar', () => {
+    render(<LibroMagicoGame onBack={() => {}} />);
+
+    // Se responde ronda a ronda hasta el final.
+    for (let i = 0; i < 40; i++) {
+      const verResultado = screen.queryByText('Ver resultado');
+      if (verResultado) {
+        fireEvent.click(verResultado);
+        break;
+      }
+      const opciones = screen
+        .getAllByRole('button')
+        .filter((b) => b.textContent.trim() !== 'Volver' && /\S/.test(b.textContent) && !b.disabled);
+      if (!opciones.length) break;
+      fireEvent.click(opciones[0]);
+      const siguiente = screen.queryByText('Siguiente');
+      if (siguiente) fireEvent.click(siguiente);
+    }
+
+    expect(screen.getByText('¡Partida terminada!')).toBeTruthy();
+    // Y el botón de otra partida deja volver al juego.
+    fireEvent.click(screen.getByText('Otra partida'));
+    expect(screen.queryByText('¡Partida terminada!')).toBeNull();
+  });
 });
 
 describe('La Radio', () => {
@@ -89,5 +114,52 @@ describe('La Fábrica de Frases', () => {
     const otra = item.opciones.find((o) => o !== item.correcta);
     fireEvent.click(botonConTexto(otra));
     expect(screen.getByText(/Era /)).toBeTruthy();
+  });
+
+  it('una ronda de ordenar se puede resolver y se acertar', () => {
+    render(<FabricaFrasesGame onBack={() => {}} />);
+
+    // Las palabras sueltas del banco: cada botón dice "Poner <palabra>".
+    const enElBanco = (palabra) =>
+      screen.queryAllByRole('button', { name: `Poner ${palabra}` }).length > 0;
+
+    // Las rondas salen barajadas: se avanza hasta que toca una de ordenar.
+    let item = null;
+    for (let intento = 0; intento < 10 && !item; intento++) {
+      const texto = document.body.textContent;
+      item = GRAMATICA['3'].find(
+        (i) => i.tipo === 'ordenar' && i.palabras.every(enElBanco)
+      );
+      if (item) break;
+
+      // Se responde la ronda que haya tocado y se pasa a la siguiente.
+      const actual = GRAMATICA['3'].find((i) => i.enunciado && texto.includes(i.enunciado));
+      if (actual) {
+        fireEvent.click(botonConTexto(actual.correcta));
+      } else {
+        const ordenar = GRAMATICA['3'].find((i) => i.tipo === 'ordenar' && i.palabras.every(enElBanco));
+        if (!ordenar) break;
+        for (const palabra of ordenar.solucion.split(' ')) {
+          const boton = screen
+            .queryAllByRole('button', { name: `Poner ${palabra}` })
+            .find((b) => !b.disabled);
+          fireEvent.click(boton);
+        }
+        fireEvent.click(screen.getByText('Comprobar'));
+      }
+      fireEvent.click(screen.getByText('Siguiente'));
+    }
+
+    expect(item).toBeTruthy();
+    // La frase se monta en el orden correcto y se reconoce como acierto.
+    for (const palabra of item.solucion.split(' ')) {
+      const boton = screen
+        .queryAllByRole('button', { name: `Poner ${palabra}` })
+        .find((b) => !b.disabled);
+      fireEvent.click(boton);
+    }
+    fireEvent.click(screen.getByText('Comprobar'));
+
+    expect(screen.getByText(/¡Correcto!/)).toBeTruthy();
   });
 });

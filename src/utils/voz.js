@@ -72,30 +72,42 @@ export function iniciarVoz() {
   }
 
   return new Promise((resolve) => {
+    let resuelto = false;
+
+    const terminar = () => {
+      if (resuelto) return;
+      resuelto = true;
+      if (typeof window.removeEventListener === 'function') {
+        window.removeEventListener('voiceschanged', comprobar);
+      }
+      resolve();
+    };
+
     const comprobar = () => {
       const voces = leerVoces();
       if (voces.length) {
         estado = OK;
+        terminar();
         return true;
       }
       return false;
     };
 
-    if (comprobar()) {
-      resolve();
-      return;
-    }
+    if (comprobar()) return;
 
     // Las voces todavía no han cargado: se espera al aviso del navegador.
     if (typeof window.addEventListener === 'function') {
-      window.addEventListener('voiceschanged', () => comprobar(), { once: true });
+      window.addEventListener('voiceschanged', comprobar);
     }
-    // Y por si el aviso no llega, se reintenta un par de veces.
+    // Y por si el aviso no llega, se reintenta un par de veces. Si a los dos
+    // segundos no hay voces, se da el caso por perdido y se avisa.
     setTimeout(() => comprobar(), 500);
     setTimeout(() => {
       comprobar();
-      estado = vocesCache.length ? OK : SIN_VOZ;
-      resolve();
+      if (!resuelto) {
+        estado = vocesCache.length ? OK : SIN_VOZ;
+        terminar();
+      }
     }, 2000);
   });
 }
