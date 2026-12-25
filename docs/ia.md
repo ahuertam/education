@@ -250,6 +250,7 @@ Todo lo estático vive en `public/` y CRA lo copia tal cual a `build/`.
 |---|---|
 | [`public/games/tsubasa/`](../public/games/tsubasa/) | Juego de fútbol completo en **vanilla JS**, cargado en iframe |
 | [`public/games/mazmorra/`](../public/games/mazmorra/) | Los tres spritesheets de Typer Dungeon (1268×832) |
+| [`public/warmaster/`](../public/warmaster/) | Página estática en `/warmaster/` que enlaza a Warmaster Revolution, que vive en su propio repo de GitHub Pages |
 | `public/*.png`, `public/*.mp3` | Logos, sprites sueltos y efectos de sonido |
 | `public/CNAME` | Dominio de GitHub Pages — **no borrar** |
 
